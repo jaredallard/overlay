@@ -1,4 +1,4 @@
-# Copyright 1999-2025 Gentoo Authors
+# Copyright 2026 Gentoo Authors
 # Distributed under the terms of the GNU General Public License v2
 
 EAPI=8
@@ -23,7 +23,7 @@ S="${WORKDIR}/${MY_PN}-${PV}"
 
 LICENSE="GPL-3+"
 SLOT="0"
-KEYWORDS="~amd64 ~arm64"
+KEYWORDS="-* ~amd64 ~arm64"
 RESTRICT="bindist mirror strip test"
 
 DEPEND="
@@ -72,12 +72,12 @@ src_configure() {
 
 src_install() {
 
-	doicon -s 256 "${FILESDIR}/vesktop-bin.png"
-	domenu "${FILESDIR}/vesktop-bin.desktop"
+	doicon -s 256 "${FILESDIR}/vesktop-bin.svg"
+	domenu "${FILESDIR}/vesktop.desktop"
 
 	exeinto "${DESTDIR}"
 
-	doexe vesktop chrome-sandbox libEGL.so libffmpeg.so libGLESv2.so libvk_swiftshader.so libvulkan.so.1
+	doexe vesktop chrome-sandbox libffmpeg.so libvk_swiftshader.so libvulkan.so.1
 
 	insinto "${DESTDIR}"
 	doins chrome_100_percent.pak chrome_200_percent.pak icudtl.dat resources.pak snapshot_blob.bin v8_context_snapshot.bin
@@ -95,4 +95,5 @@ src_install() {
 
 pkg_postinst() {
 	optfeature "Desktop notifications support" x11-libs/libnotify
+	xdg_pkg_postinst
 }
