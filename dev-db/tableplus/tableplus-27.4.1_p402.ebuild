@@ -5,12 +5,16 @@ EAPI=8
 
 inherit desktop unpacker xdg
 
+# ref Gentoo version format: https://projects.gentoo.org/pms/8/pms.html#x1-250003.2
+REMOTE_PV="${PV/_p/-}"
+
+
 DESCRIPTION="Modern, native, and friendly GUI tool for relational databases"
 HOMEPAGE="https://tableplus.com"
 SITE="https://deb.tableplus.com/debian"
 SRC_URI="
-	amd64? ( ${SITE}/26/pool/main/t/${PN}/${PN}_${PV}_amd64.deb -> ${P}-amd64.deb )
-	arm64? ( ${SITE}/26-arm/pool/main/t/${PN}/${PN}_${PV}_arm64.deb -> ${P}-arm64.deb )
+	amd64? ( ${SITE}/26/pool/main/t/${PN}/${PN}_${REMOTE_PV}_amd64.deb -> ${P}-amd64.deb )
+	arm64? ( ${SITE}/26-arm/pool/main/t/${PN}/${PN}_${REMOTE_PV}_arm64.deb -> ${P}-arm64.deb )
 "
 S="${WORKDIR}"
 
