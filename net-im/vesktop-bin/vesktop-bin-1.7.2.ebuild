@@ -72,8 +72,8 @@ src_configure() {
 
 src_install() {
 
-	doicon -s 256 "${FILESDIR}/vesktop-bin.svg"
-	domenu "${FILESDIR}/vesktop.desktop"
+	doicon -s 256 "${FILESDIR}/vesktop-bin.png"
+	domenu "${FILESDIR}/vesktop-bin.desktop"
 
 	exeinto "${DESTDIR}"
 
