@@ -52,8 +52,15 @@ type checkoutCmd struct {
 
 // Run runs the provided command inside of the step runner.
 func (c CheckoutStep) Run(ctx context.Context, env Environment) (*StepOutput, error) {
+	// Git can't fetch between repositories using different object formats,
+	// so match the remote's. SHA-256 hashes are 64 characters long. If the
+	// remote can't be read, this is empty and causes 'git init' to fail.
+	objectFormat := fmt.Sprintf(
+		`$(git ls-remote %s HEAD | awk '{ print (length($1) == 64 ? "sha256" : "sha1") }')`, c.url,
+	)
+
 	cmds := []checkoutCmd{
-		{cmd: []string{"git", "-c", "init.defaultBranch=main", "init", env.workDir}},
+		{cmd: []string{"git", "-c", "init.defaultBranch=main", "init", "--object-format=" + objectFormat, env.workDir}},
 		{cmd: []string{"git", "remote", "add", "origin", c.url}},
 		{
 			cmd:       []string{"git", "-c", "protocol.version=2", "fetch", "origin", "v" + env.in.LatestVersion},
