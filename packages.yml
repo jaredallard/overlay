@@ -22,6 +22,24 @@ app-admin/op-cli-bin:
     repository: "deb https://downloads.1password.com/linux/debian/amd64 stable main"
     package: 1password-cli
 
+app-admin/op-ssh-agent:
+  resolver: git
+  options:
+    url: https://git.rgst.io/jaredallard/op-ssh-agent
+  steps:
+    - checkout: https://git.rgst.io/jaredallard/op-ssh-agent
+    - original_ebuild: new.ebuild
+    - generate_go_deps: full
+    - command: |-
+        set -euxo pipefail
+
+        # Get the shell variables and rewrite the ebuild to contain
+        # them.
+        VERSION_GIT_HASH=$(git rev-parse HEAD)
+        sed -i 's/VERSION_GIT_HASH=".*"/VERSION_GIT_HASH="'"${VERSION_GIT_HASH}"'"/' new.ebuild
+    - upload_artifact: deps.tar.xz
+    - ebuild: new.ebuild
+
 app-crypt/keybase:
   resolver: git
   options:
